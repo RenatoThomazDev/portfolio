@@ -68,13 +68,13 @@ export type Servico = {
   titulo: string; intro: string; paraQuem: string[]; entra: string[]; projeto: string; experiencia?: string;
 };
 
-// Os três serviços que o site já oferece ("landing pages, sistemas sob medida e automações para pequenos negócios").
+// Os três serviços que o site já oferece ("landing pages, sistemas sob medida e automações para seu negócio").
 export const SERVICOS: Servico[] = [
   {
     slug: "landing-page",
     nome: "Landing page",
-    seoTitulo: "Landing page para pequenos negócios",
-    descricao: "Landing page para pequenos negócios que leva o visitante direto para o WhatsApp, com serviços, preços iniciais, dúvidas e horários na mesma página.",
+    seoTitulo: "Landing page para o seu negócio",
+    descricao: "Landing page para o seu negócio que leva o visitante direto para o WhatsApp, com serviços, preços iniciais, dúvidas e horários na mesma página.",
     titulo: "Landing page que leva o visitante a falar com você",
     intro: "Uma página só, com o que o cliente precisa saber para decidir: o que você faz, quanto custa para começar, as dúvidas mais comuns e como chamar você. O contato chega pelo WhatsApp com a mensagem pronta.",
     paraQuem: [

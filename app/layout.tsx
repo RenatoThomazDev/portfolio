@@ -27,7 +27,7 @@ const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], w
 const clash = localFont({ src: "./fonts/ClashDisplay-Semibold.woff2", weight: "600", variable: "--font-clash", display: "block", preload: true });
 
 const TITULO = "Renato Thomaz | Sites, sistemas e automações";
-const DESCRICAO = "Desenvolvedor Full Stack PHP/Laravel. Landing pages, sistemas sob medida e automações com WhatsApp e planilhas para pequenos negócios.";
+const DESCRICAO = "Desenvolvedor Full Stack PHP/Laravel. Landing pages, sistemas sob medida e automações com WhatsApp e planilhas para o seu negócio.";
 
 export const metadata: Metadata = {
   // SITE_URL vem de NEXT_PUBLIC_SITE_URL (config/contato.ts): defina com o domínio final antes de publicar.
