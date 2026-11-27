@@ -231,7 +231,7 @@ export default function Hero() {
       <RevealTitle />
       <div className="hero-copy">
                 <p className="hero-lead">
-          Crio landing pages, sistemas sob medida e automações para pequenos negócios. Menos planilha preenchida à mão,
+          Crio landing pages, sistemas sob medida e automações para seu negócio. Menos planilha preenchida à mão,
           menos mensagem esquecida, mais contato virando cliente.
         </p>
         <div className="hero-ctas">
