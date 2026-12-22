@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Pagina, { Bloco, Seta } from "../../components/Pagina";
 import Prancha from "../../components/Prancha";
 import FolhaLink from "../../components/FolhaLink";
-import { PROJETOS, projeto, servico } from "../../../config/paginas";
+import { PROJETOS, projeto, servico, chamadaPacote } from "../../../config/paginas";
 import { SITE_URL } from "../../../config/contato";
 
 export const dynamicParams = false;
@@ -77,6 +77,7 @@ export default async function ProjetoPage({ params }: Props) {
 
       <Bloco n={`${p.id}-C`} id="servico-t" titulo="Para o seu negócio">
         <p>{s.intro}</p>
+        {chamadaPacote(s.slug) && <p><strong>{chamadaPacote(s.slug)}</strong></p>}
         <div className="pg-ligado">
           <a className="link p-link" href={`/servicos/${s.slug}`}>Ver o serviço: {s.nome} <Seta /></a>
         </div>

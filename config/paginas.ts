@@ -139,3 +139,11 @@ export const SERVICOS: Servico[] = [
 
 export const projeto = (slug: string) => PROJETOS.find((p) => p.slug === slug);
 export const servico = (slug: string) => SERVICOS.find((s) => s.slug === slug);
+
+// Linha curta com o preço do pacote, para os cards e as páginas dos projetos cujo serviço tem pacote.
+export const chamadaPacote = (slugServico: string) => {
+  const pc = servico(slugServico)?.pacote;
+  if (!pc) return null;
+  const preco = pc.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  return `Quer uma assim para o seu negócio? A partir de ${preco}, entregue em ${pc.prazo.split(" depois")[0]}.`;
+};

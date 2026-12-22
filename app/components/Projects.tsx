@@ -12,7 +12,7 @@ import Classico from "./Classico";
 import { RASGO_VARS } from "./Rasgo";
 import { Fragment } from "react";
 
-import { PROJETOS as DEMOS } from "../../config/paginas";
+import { PROJETOS as DEMOS, chamadaPacote } from "../../config/paginas";
 
 /* Cada demonstração: o problema de quem contrata, o que foi feito e o resultado, em linguagem de cliente. Os
    textos ficam em config/paginas.ts, os mesmos das páginas /projetos/[slug]. */
@@ -73,6 +73,9 @@ export default function Projects() {
             <div className="p-base">
               {/* Resumo: só o resultado. Problema, o que foi feito, o resultado e as tecnologias ficam em /projetos/[slug]. */}
               <p className="p-resumo">{p.resultado}</p>
+              {chamadaPacote(p.servico) && (
+                <p className="p-resumo"><a className="link" href={`/servicos/${p.servico}#pacote-t`}>{chamadaPacote(p.servico)}</a></p>
+              )}
               <div className="p-acoes">
                 {/* A ação principal é o botão cheio (o mesmo .btn-primary do "Pedir orçamento"); "Ver detalhes" é o
                     secundário com borda. Os dois com →; o ↗ fica só para o link externo (código). A classe p-link
