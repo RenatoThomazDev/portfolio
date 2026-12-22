@@ -3,6 +3,7 @@ import Header from "./Header";
 import Contact from "./Contact";
 import Reveal from "./Reveal";
 import { SERVICOS, PROJETOS } from "../../config/paginas";
+import { NICHOS } from "../../config/nichos";
 import { SITE_URL } from "../../config/contato";
 
 /* Moldura comum das páginas de projeto e de serviço, no vocabulário de prancha da home:
@@ -30,6 +31,7 @@ export default function Pagina({ folha, trilha, jsonLd, atual, demo, cabecalho, 
   const grupos = [
     { titulo: "Serviços", itens: SERVICOS.map((s, i) => ({ n: `S.${i + 1}`, nome: s.nome, href: `/servicos/${s.slug}` })) },
     { titulo: "Projetos", itens: PROJETOS.map((p) => ({ n: p.id, nome: p.title, href: `/projetos/${p.slug}` })) },
+    { titulo: "Para quem", itens: NICHOS.map((x, i) => ({ n: `N.${i + 1}`, nome: x.nome, href: `/para/${x.slug}` })) },
   ];
   return (
     <>
