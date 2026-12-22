@@ -68,6 +68,8 @@ html.js .cc .projects > .project { grid-area: 1 / 1; }
 .cc .projects > .project h3 { margin: 0; color: var(--sobre); font: 600 clamp(2.25rem, 1rem + 4.4vw, 5.5rem)/1.02 var(--f-display); letter-spacing: var(--track-xl); word-spacing: var(--word-xl); text-wrap: balance; }
 .cc .p-pal { display: inline-block; }
 .cc .projects > .project .p-resumo { margin: 0; color: var(--sobre-2); max-width: 46ch; }
+/* Chamada do pacote: sobre o azul, na cor do papel nos dois temas (o .link padrão usa a tinta escura). */
+.cc .projects > .project .p-resumo .link { color: var(--sobre); }
 /* Botões: "Abrir demonstração" cheio na cor do papel com texto azul escuro; "Ver detalhes" com borda na cor do papel
    e texto claro. Altura mínima de 44px; no celular, se não couberem lado a lado, cada um ocupa a largura toda. */
 .cc .p-acoes { display: flex; flex-wrap: wrap; gap: var(--s-12); margin-top: var(--s-8); }

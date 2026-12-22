@@ -41,7 +41,7 @@ export default function Projects() {
         <div className="sec-head" data-reveal>
             <SecN n="02" />
           <span className="mono">Folha 02 / Projetos</span>
-          <h2 id="projetos-t"><Split text="Três demonstrações que você pode abrir e testar" /></h2>
+          <h2 id="projetos-t"><Split text="Quatro demonstrações que você pode abrir e testar" /></h2>
         </div>
       }>
       <div className="projects">
@@ -132,11 +132,11 @@ export default function Projects() {
               </g>
             ))}
           </svg>
-          <figcaption className="mono">fig. 02.4: como uma venda percorre o ERP. Diagrama genérico, sem telas nem dados da empresa.</figcaption>
+          <figcaption className="mono">fig. 02.5: como uma venda percorre o ERP. Diagrama genérico, sem telas nem dados da empresa.</figcaption>
         </figure>
         <div className="work-body">
         <dl className="p-stamp mono">
-          <dt>folha</dt><dd>02.4</dd>
+          <dt>folha</dt><dd>02.5</dd>
           <dt>tipo</dt><dd>Experiência profissional</dd>
         </dl>
         <h3>ERP de uma indústria</h3>

@@ -61,6 +61,22 @@ export const PROJETOS: Projeto[] = [
     mostra: ["Formulário do site", "Linha nova na planilha a cada envio", "Aviso no WhatsApp da equipe", "Cada etapa acontecendo na tela"],
     servico: "automacao-whatsapp-planilha",
   },
+  {
+    id: "02.4",
+    slug: "salao",
+    kind: "Landing page",
+    title: "Salão de beleza", curto: "Salão",
+    problema: "A cliente quer marcar corte e unha fora do horário comercial. Se precisa esperar alguém responder para saber preço e horário, ela marca em outro lugar.",
+    feito: "Página com os serviços, a duração e o preço de cada um. A cliente escolhe os serviços, a profissional, o dia e o horário, e a mensagem para o WhatsApp já sai pronta, com o total.",
+    resultado: "A cliente chega ao WhatsApp com tudo escolhido. O salão só precisa confirmar.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    href: "/demos/salao",
+    img: "/projetos/salao.png",
+    seoTitulo: "Landing page para salão de beleza com agendamento pelo WhatsApp",
+    descricao: "Demonstração de landing page para salão de beleza: serviços com preço e duração, escolha de profissional, dia e horário, e a mensagem pronta para o WhatsApp.",
+    mostra: ["Serviços com preço e duração", "Escolha da profissional", "Dia e horário, com os ocupados riscados", "Resumo com o total e a mensagem pronta para o WhatsApp"],
+    servico: "landing-page",
+  },
 ];
 
 export type Servico = {

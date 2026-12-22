@@ -29,7 +29,7 @@ export default async function NichoPage({ params }: Props) {
   const n = nicho((await params).slug);
   if (!n) notFound();
   const s = servico("landing-page")!;
-  const p = projeto(s.projeto)!;
+  const d = projeto(n.demo?.slug ?? s.projeto)!;
   const folha = `N.${NICHOS.indexOf(n) + 1}`;
   const jsonLd = {
     "@type": "Service", name: n.seoTitulo, description: n.descricao, url: `${SITE_URL}/para/${n.slug}`,
@@ -41,7 +41,7 @@ export default async function NichoPage({ params }: Props) {
   };
   return (
     <Pagina
-      folha={`Folha ${folha}`} atual={`/para/${n.slug}`} demo={n.demo ? undefined : p.slug}
+      folha={`Folha ${folha}`} atual={`/para/${n.slug}`} demo={d.slug}
       trilha={[{ nome: "Para quem", href: `/servicos/${s.slug}` }, { nome: n.nome }]} jsonLd={jsonLd}
       carimbo={{ folha, titulo: n.nome }}
       cabecalho={<>
@@ -52,19 +52,12 @@ export default async function NichoPage({ params }: Props) {
       lateral={<>
         <section aria-labelledby="exemplo-t">
           <h2 id="exemplo-t" className="mono pg-lado-t">Um exemplo para testar</h2>
-          {/* Nicho com demo própria: link simples (sem a prancha nem o voo da folha, que são da demo da clínica). */}
-          {n.demo ? <>
-            <p><strong>{n.demo.titulo}.</strong> {n.exemplo}</p>
-            <div className="pg-ligado">
-              <a className="btn btn-primary" href={`/demos/${n.demo.slug}`}>Abrir demonstração <Seta /></a>
-            </div>
-          </> : <>
-            <Prancha p={p} sizes="(min-width: 1024px) 30vw, 100vw" />
-            <p>{n.exemplo}</p>
-            <div className="pg-ligado">
-              <FolhaLink className="link p-link" href={p.href}>Abrir demonstração <Seta /></FolhaLink>
-            </div>
-          </>}
+          {/* Nicho com demo própria (salão) usa a prancha dela; os outros, a da clínica. */}
+          <Prancha p={d} sizes="(min-width: 1024px) 30vw, 100vw" />
+          <p>{n.exemplo}</p>
+          <div className="pg-ligado">
+            <FolhaLink className="link p-link" href={d.href}>Abrir demonstração <Seta /></FolhaLink>
+          </div>
         </section>
         {chamadaPacote(s.slug) && <p><strong>{chamadaPacote(s.slug)}</strong></p>}
         <div className="pg-acoes">
