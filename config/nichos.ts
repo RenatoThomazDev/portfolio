@@ -5,6 +5,8 @@
 export type Nicho = {
   slug: string; nome: string; seoTitulo: string; descricao: string;
   titulo: string; intro: string; problema: string[]; pagina: string[]; exemplo: string;
+  // Demo própria do nicho (/demos/<demo>); sem ela, a página usa a da clínica.
+  demo?: { slug: string; titulo: string };
 };
 
 export const NICHOS: Nicho[] = [
@@ -66,7 +68,8 @@ export const NICHOS: Nicho[] = [
       "Horários da semana",
       "Escolha de serviço, dia e horário com a mensagem pronta para o WhatsApp",
     ],
-    exemplo: "A demonstração é de clínica odontológica, mas o fluxo é o mesmo: no seu caso, os tratamentos viram os serviços do salão.",
+    exemplo: "Studio Lume, um salão fictício: o cliente marca os serviços, escolhe a profissional, o dia e o horário, vê o total e o tempo, e a mensagem para o WhatsApp sai pronta.",
+    demo: { slug: "salao", titulo: "Studio Lume, salão de beleza" },
   },
 ];
 

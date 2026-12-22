@@ -13,8 +13,8 @@ export const generateStaticParams = () => DEMOS.map((demo) => ({ demo }));
    veio de uma página de projeto ou de serviço, o link passa a levar de volta para ela (e a folha pousa na moldura de
    lá, public/folha.js). A origem vem do referrer do mesmo site; sem referrer, do sessionStorage que folha.js grava no
    clique e que a demo consome ao abrir (uma vez: abrir a demo direto depois não herda uma origem antiga). Só aceita
-   /projetos/<slug> e /servicos/<slug>. */
-const VOLTA = `<script>(function(){var ok=/^\\/(projetos|servicos)\\/[a-z-]+$/,o=null;
+   /projetos/<slug>, /servicos/<slug> e /para/<slug>. */
+const VOLTA = `<script>(function(){var ok=/^\\/(projetos|servicos|para)\\/[a-z-]+$/,o=null;
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin)o=r.pathname}catch(e){}
 try{if(!document.referrer)o=sessionStorage.getItem('folha-origem');sessionStorage.removeItem('folha-origem')}catch(e){}
 if(!o||!ok.test(o))return;
