@@ -1,6 +1,6 @@
 // Conteúdo das páginas de projeto (/projetos/[slug]) e de serviço (/servicos/[slug]). A home (Projects.tsx) lê os
-// projetos daqui também, para o texto ser um só. Tudo sai do que o site já dizia: sem preço, número ou resultado
-// que não exista. São demonstrações, então não há métrica real para citar.
+// projetos daqui também, para o texto ser um só. Tudo sai do que o site já dizia: sem número ou resultado que não
+// exista. O único preço é o do pacote de landing page, definido pelo Renato. São demonstrações, então não há métrica real para citar.
 
 export type Projeto = {
   id: string; slug: string; kind: string; title: string;
@@ -66,7 +66,11 @@ export const PROJETOS: Projeto[] = [
 export type Servico = {
   slug: string; nome: string; seoTitulo: string; descricao: string;
   titulo: string; intro: string; paraQuem: string[]; entra: string[]; projeto: string; experiencia?: string;
+  pacote?: Pacote;
 };
+
+// Pacote de preço fechado. Valor definido pelo Renato em 22/12/2026: cerca de 10 h x R$ 60/h para uma landing page simples.
+export type Pacote = { preco: number; prazo: string; pagamento: string; inclui: string[]; naoInclui: string[] };
 
 // Os três serviços que o site já oferece ("landing pages, sistemas sob medida e automações para seu negócio").
 export const SERVICOS: Servico[] = [
@@ -83,6 +87,23 @@ export const SERVICOS: Servico[] = [
     ],
     entra: ["Serviços e preços iniciais", "Dúvidas frequentes", "Horários de atendimento", "Botão para o WhatsApp com a mensagem já escrita"],
     projeto: "clinica",
+    pacote: {
+      preco: 600,
+      prazo: "10 dias corridos depois de receber os textos e as fotos",
+      pagamento: "50% no início e 50% na entrega",
+      inclui: [
+        "Uma página com serviços, preços iniciais, dúvidas e horários",
+        "Botão e formulário que montam a mensagem pronta para o WhatsApp",
+        "Versão para celular e computador",
+        "Publicação no seu domínio",
+        "2 rodadas de ajustes",
+      ],
+      naoInclui: [
+        "Textos e fotos (você envia)",
+        "Domínio e hospedagem (pagos direto ao fornecedor)",
+        "Páginas extras, painel administrativo ou loja virtual (orçamento à parte)",
+      ],
+    },
   },
   {
     slug: "sistema-sob-medida",

@@ -34,7 +34,14 @@ export default async function ServicoPage({ params }: Props) {
     "@type": "Service", name: s.seoTitulo, description: s.descricao, url: `${SITE_URL}/servicos/${s.slug}`,
     serviceType: s.nome, areaServed: { "@type": "Country", name: "Brasil" }, inLanguage: "pt-BR",
     provider: { "@id": `${SITE_URL}/#renato` },
+    ...(s.pacote && {
+      offers: {
+        "@type": "Offer", priceCurrency: "BRL",
+        priceSpecification: { "@type": "PriceSpecification", minPrice: s.pacote.preco, priceCurrency: "BRL" },
+      },
+    }),
   };
+  const preco = s.pacote?.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   return (
     <Pagina
       folha={`Folha ${n}`} atual={`/servicos/${s.slug}`} demo={p.slug}
@@ -70,6 +77,16 @@ export default async function ServicoPage({ params }: Props) {
         <ul className="pg-lista">{s.entra.map((t) => <li key={t}>{t}</li>)}</ul>
         {s.experiencia && <p>{s.experiencia}</p>}
       </Bloco>
+
+      {s.pacote && (
+        <Bloco n={`${n}-P`} id="pacote-t" titulo={`Pacote: a partir de ${preco}`}>
+          <p><strong>Prazo:</strong> {s.pacote.prazo}. <strong>Pagamento:</strong> {s.pacote.pagamento}.</p>
+          <h3>O que está incluído</h3>
+          <ul className="pg-lista">{s.pacote.inclui.map((t) => <li key={t}>{t}</li>)}</ul>
+          <h3>O que fica de fora</h3>
+          <ul className="pg-lista">{s.pacote.naoInclui.map((t) => <li key={t}>{t}</li>)}</ul>
+        </Bloco>
+      )}
 
       <Bloco n={`${n}-B`} id="como-t" titulo="Como trabalho">
         <ol className="steps">
