@@ -21,5 +21,7 @@ export const WHATSAPP_URL = `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIC
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3010")).replace(/\/$/, "");
 
+// A agenda online fica em outro endereço (repositório agenda-salao). A variável serve para testar com ela local.
+export const AGENDA_URL = process.env.NEXT_PUBLIC_AGENDA_URL || "https://agenda.renatothomaz.dev.br";
 
-export const DEMOS = ["clinica", "orcamentos", "automacao", "salao"] as const;
+export const DEMOS =["clinica", "orcamentos", "automacao", "salao"] as const;

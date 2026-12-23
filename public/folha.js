@@ -15,7 +15,7 @@
   var r = document.documentElement;
   // Cor de fundo de cada demo nos dois temas, e se ela segue o sistema quando não há escolha salva (a clínica abre
   // no claro). Igual ao script de tema do <head> de cada demo; mudar os dois juntos.
-  var DEMOS = { clinica: ['#FBFAF6', '#0B0B0C', false], orcamentos: ['#F6F6F8', '#0B0B0C', true], automacao: ['#F4F6F4', '#0B0B0C', true] };
+  var DEMOS = { clinica: ['#FBFAF6', '#0B0B0C', false], orcamentos: ['#F6F6F8', '#0B0B0C', true], automacao: ['#F4F6F4', '#0B0B0C', true], salao: ['#F8F4F6', '#140D12', true], agenda: ['#F8F4F6', '#140D12', true] };
   var VOO = 430, ASSENTA = 100, DESCOLA = 120, POUSO = 500, CAB = 64;
   var SAIDA = 'cubic-bezier(0.33, 1, 0.68, 1)'; // easeOutCubic: o voo fica visível, sem chegar quase todo no primeiro quadro
   var SOMBRA_LONGA = 'drop-shadow(0 22px 22px rgba(40, 28, 10, 0.42))', SEM_SOMBRA = 'drop-shadow(0 0 0 rgba(40, 28, 10, 0))';
@@ -33,7 +33,9 @@
   var capturas = {};
   function urlCaptura(slug) {
     var e = temaDemo(slug) === 'dark' ? '-escuro' : '';
-    return innerWidth < 768 ? '/projetos/' + slug + '-tela' + e + '.webp' : '/projetos/' + slug + e + '.png';
+    if (innerWidth < 768) return '/projetos/' + slug + '-tela' + e + '.webp';
+    // o card da agenda mostra o painel, mas ela abre na página de marcar horário
+    return slug === 'agenda' ? '/projetos/agenda-inicio' + e + '.webp' : '/projetos/' + slug + e + '.png';
   }
   /* Fontes de cada demo (o mesmo endereço do <link> no <head> dela; mudar os dois juntos). A demo carrega esse CSS
      sem bloquear a primeira pintura; aqui ele e os arquivos de fonte (subconjunto latin) vão para o cache do
@@ -41,7 +43,8 @@
   var FONTES = {
     clinica: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap',
     orcamentos: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap',
-    automacao: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap'
+    automacao: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap',
+    salao: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap'
   };
   var aquecidas = {};
   function aquecerFontes(slug) {
@@ -77,7 +80,8 @@
     im.src = u;
     im.decode().then(function () { c.pronta = true; }, function () {});
   }
-  function capturaPronta(slug) { var c = capturas[urlCaptura(slug)]; return c && c.pronta ? c.img : null; }
+  var semCaptura = false; // na volta de uma tela da agenda que não é a da captura
+  function capturaPronta(slug) { if (semCaptura) return null; var c = capturas[urlCaptura(slug)]; return c && c.pronta ? c.img : null; }
   function px(n) { return Math.round(n * 100) / 100 + 'px'; }
   // rotação e escala em torno do centro (cx, cy) da folha, que anda junto com ela
   function giro(cx, cy, a, s) { return 'translate(' + px(cx) + ',' + px(cy) + ') rotate(' + a + 'deg) scale(' + s + ') translate(' + px(-cx) + ',' + px(-cy) + ')'; }
@@ -144,6 +148,19 @@
 
   /* ---------- Ida ---------- */
   var saindo = false, espera = 0;
+  // A agenda fica em outro endereço e não enxerga o que este site guarda no navegador: a página de origem e o tema vão
+  // no próprio link, depois do #, e ela os devolve do mesmo jeito (resources/js/app.js do agenda-salao).
+  function outroSite(href) { return new URL(href).origin !== location.origin; }
+  function destino(href) {
+    return outroSite(href) ? href.split('#')[0] + '#' + new URLSearchParams({ volta: location.pathname, tema: tema() || 'sistema' }) : href;
+  }
+  function avisar(cor) {
+    var a = el('div', 'folha-aviso', document.body), p = el('p', '', a), b = el('button', '', a);
+    a.style.color = cor; a.setAttribute('role', 'status');
+    p.textContent = 'Abrindo a demonstração. A hospedagem é gratuita e pode levar cerca de 1 minuto para ligar.';
+    b.type = 'button'; b.textContent = 'Cancelar';
+    b.onclick = function () { window.stop(); devolver(); };
+  }
   function decolar(media, href) {
     if (saindo) return; saindo = true;
     // [data-demo]: o card da home (.project) ou o bloco das páginas de projeto e de serviço
@@ -180,12 +197,13 @@
         }
         f.veu.animate([{ opacity: 0 }, { opacity: 0.25 }], { duration: 200, easing: 'ease-out', fill: 'both' });
         setTimeout(function () {
-          location.assign(href);
+          location.assign(destino(href));
           // A folha fica na tela até a demo pintar. Se passar de 300ms (rede lenta, prefetch que não chegou), uma
           // linha de "carregando" corre no topo, na cor da tinta do tema da demo, para não parecer travado.
           espera = setTimeout(function () {
-            var l = el('i', 'folha-carregando', document.body);
-            l.style.color = temaDemo(slug) === 'dark' ? '#ECE4D2' : '#2A2620';
+            var l = el('i', 'folha-carregando', document.body), cor = temaDemo(slug) === 'dark' ? '#ECE4D2' : '#2A2620';
+            l.style.color = cor;
+            if (outroSite(href)) espera = setTimeout(function () { f.fundo.getAnimations().forEach(function (x) { x.cancel(); }); f.fundo.style.opacity = '1'; avisar(cor); }, 1500);
           }, 300);
         }, VOO + ASSENTA);
       }, DESCOLA);
@@ -221,6 +239,7 @@
   // A volta começa com a captura da tela de onde a pessoa saiu: espera ela decodificar (até 250ms, com a capa da cor
   // da demo na tela); se não der tempo, pousa só com a miniatura.
   function pousarComCaptura(slug) {
+    if (semCaptura) { pousar(slug); return; }
     preparar(slug);
     var c = capturas[urlCaptura(slug)];
     Promise.race([c ? c.img.decode() : Promise.resolve(), new Promise(function (ok) { setTimeout(ok, 250); })]).then(function () { pousar(slug); }, function () { pousar(slug); });
@@ -234,6 +253,7 @@
     naFrente(p);
     media.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     var f = montar(media, slug), c = f.card, t = f.tela, enc = 0.7;
+    semCaptura = false;
     media.style.opacity = '0';
     r.classList.remove('folha-volta');
     var o = { duration: POUSO, fill: 'both' }, ENCOLHE = 'cubic-bezier(0.4, 0, 0.2, 1)';
@@ -266,25 +286,38 @@
   // tira o "#projetos" do endereço (senão o navegador rola até a âncora e a folha não pousa no centro) e pousa
   // quando a página estiver lida. Recarregar a página não repete o pouso.
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  // na home ou nas páginas de projeto e de serviço (a demo volta para a página de onde saiu)
-  var vem = /^\/((projetos|servicos)\/[a-z-]+)?$/.test(location.pathname) && (!nav || nav.type !== 'reload') && document.referrer.match(/\/demos\/([a-z]+)/);
-  if (vem && DEMOS[vem[1]] && pode()) {
+  // na home ou nas páginas de projeto, de serviço e por nicho (a demo volta para a página de onde saiu)
+  var aqui = /^\/((projetos|servicos|para)\/[a-z-]+)?$/.test(location.pathname) && (!nav || nav.type !== 'reload');
+  // A agenda se identifica no endereço: #de=agenda, o tema escolhido lá e "inicio" se saiu da tela da captura.
+  var chegada = new URLSearchParams(location.hash.slice(1)), daAgenda = chegada.get('de') === 'agenda', temaDela = chegada.get('tema');
+  if (daAgenda && (temaDela === 'light' || temaDela === 'dark')) {
+    r.dataset.theme = temaDela;
+    try { localStorage.setItem('tema', temaDela); } catch (e) {}
+  }
+  var ref = document.referrer.match(/\/demos\/([a-z]+)/), vem = aqui && (daAgenda ? 'agenda' : ref && ref[1]);
+  if (daAgenda && !pode()) {
+    // sem animação: vai direto para os projetos, como o "#projetos" das outras demos
+    history.replaceState(history.state, '', location.pathname + location.search);
+    document.addEventListener('DOMContentLoaded', function () { var s = document.getElementById('projetos'); if (s) s.scrollIntoView({ behavior: 'instant' }); });
+  }
+  if (vem && DEMOS[vem] && pode()) {
+    semCaptura = daAgenda && !chegada.has('inicio');
     r.classList.add('folha-volta');
-    r.style.setProperty('--folha-capa', corDemo(vem[1]));
+    r.style.setProperty('--folha-capa', corDemo(vem));
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-    document.addEventListener('DOMContentLoaded', function () { pousarComCaptura(vem[1]); });
+    document.addEventListener('DOMContentLoaded', function () { pousarComCaptura(vem); });
   }
 
-  addEventListener('pageshow', function (e) {
-    if (!e.persisted || !saindo) return;
-    // de volta pelo botão do navegador com a página em cache: a folha ainda cobre a tela; ela pousa no card
+  // de volta pelo botão do navegador com a página em cache: a folha ainda cobre a tela; ela pousa no card
+  addEventListener('pageshow', function (e) { if (e.persisted && saindo) devolver(); });
+  function devolver() {
     saindo = false; clearTimeout(espera);
-    document.querySelectorAll('.folha-voo, .folha-veu, .folha-carregando').forEach(function (x) { x.remove(); });
+    document.querySelectorAll('.folha-voo, .folha-veu, .folha-carregando, .folha-aviso').forEach(function (x) { x.remove(); });
     var m = document.querySelector('.p-frame.levanta .p-media'), slug = m && m.closest('[data-demo]').dataset.demo;
     if (m) m.style.opacity = '';
     if (slug && pode()) pousar(slug); else document.querySelectorAll('.p-frame.levanta').forEach(function (x) { x.classList.remove('levanta'); });
-  });
+  }
 
   /* Prefetch da demo assim que o mouse entra no card, no primeiro toque, no pointerdown, no foco ou, por último, no
      início da animação: depois dos 650ms a navegação não espera a rede. Regras de especulação onde existem (medido:

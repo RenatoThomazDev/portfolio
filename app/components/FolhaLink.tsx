@@ -8,7 +8,6 @@ type Folha = { pode: () => boolean; decolar: (media: HTMLElement, href: string) 
 export default function FolhaLink({ href, className, children, ...resto }: { href: string; className: string; children: React.ReactNode } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const click = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (e.currentTarget.target === "_blank") return; // demonstração fora do site: link comum
     const media = e.currentTarget.closest("[data-demo]")?.querySelector<HTMLElement>(".pg-media");
     const folha = (window as unknown as { folha?: Folha }).folha;
     if (!media || !folha || !folha.pode()) return;

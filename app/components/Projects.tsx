@@ -12,7 +12,7 @@ import Classico from "./Classico";
 import { RASGO_VARS } from "./Rasgo";
 import { Fragment } from "react";
 
-import { PROJETOS as DEMOS, chamadaPacote, externo } from "../../config/paginas";
+import { PROJETOS as DEMOS, chamadaPacote } from "../../config/paginas";
 
 /* Cada demonstração: o problema de quem contrata, o que foi feito e o resultado, em linguagem de cliente. Os
    textos ficam em config/paginas.ts, os mesmos das páginas /projetos/[slug]. */
@@ -41,7 +41,7 @@ export default function Projects() {
         <div className="sec-head" data-reveal>
             <SecN n="02" />
           <span className="mono">Folha 02 / Projetos</span>
-          <h2 id="projetos-t"><Split text="Cinco demonstrações que você pode abrir e testar" /></h2>
+          <h2 id="projetos-t"><Split text="Quatro demonstrações que você pode abrir e testar" /></h2>
         </div>
       }>
       <div className="projects">
@@ -59,7 +59,7 @@ export default function Projects() {
               {/* Sombra larga da foto ainda no ar: some (opacity) quando ela pousa no papel. */}
               <span className="p-sombra" aria-hidden="true" />
               {/* A imagem repete o link "Abrir demonstração": fica fora da ordem do Tab e do leitor de tela. */}
-              <ProjectMedia href={p.href} folha={p.id} novaAba={externo(p)}>
+              <ProjectMedia href={p.href} folha={p.id}>
               <Image className="img-l" src={p.img} alt="" width={1920} height={1200} sizes="(min-width: 1024px) 46vw, 100vw" />
               <Image className="img-d" src={p.img.replace(".png", "-escuro.png")} alt="" width={1920} height={1200} sizes="(min-width: 1024px) 46vw, 100vw" />
               {/* Abaixo de 768px: recorte ampliado do topo da demo, legível na largura do celular. */}
@@ -79,10 +79,9 @@ export default function Projects() {
               {p.aviso && <p className="p-resumo p-aviso">{p.aviso}</p>}
               <div className="p-acoes">
                 {/* A ação principal é o botão cheio (o mesmo .btn-primary do "Pedir orçamento"); "Ver detalhes" é o
-                    secundário com borda. Os dois com →; o ↗ fica só para o que sai do site (código e demonstração
-                    externa). A classe p-link continua no "Abrir": é por ela que public/folha.js acha a demo para o
-                    prefetch. */}
-                <ProjectLink href={p.href} className="btn btn-primary p-link" novaAba={externo(p)}>Abrir demonstração<span className="sr-only">: {p.title}{externo(p) && " (abre em nova aba)"}</span> {externo(p) ? <Arrow /> : <Seta />}</ProjectLink>
+                    secundário com borda. Os dois com →; o ↗ fica só para o que abre em nova aba (código). A classe
+                    p-link continua no "Abrir": é por ela que public/folha.js acha a demo para o prefetch. */}
+                <ProjectLink href={p.href} className="btn btn-primary p-link">Abrir demonstração<span className="sr-only">: {p.title}</span> <Seta /></ProjectLink>
                 <a className="btn btn-secondary" href={`/projetos/${p.slug}`}>Ver detalhes<span className="sr-only"> do projeto {p.title}</span> <Seta /></a>
                 {p.code &&<a className="link p-link" href={p.code} target="_blank" rel="noopener noreferrer">Ver código<span className="sr-only">: {p.title} (abre em nova aba)</span> <Arrow /></a>}
               </div>
@@ -134,11 +133,11 @@ export default function Projects() {
               </g>
             ))}
           </svg>
-          <figcaption className="mono">fig. 02.6: como uma venda percorre o ERP. Diagrama genérico, sem telas nem dados da empresa.</figcaption>
+          <figcaption className="mono">fig. 02.5: como uma venda percorre o ERP. Diagrama genérico, sem telas nem dados da empresa.</figcaption>
         </figure>
         <div className="work-body">
         <dl className="p-stamp mono">
-          <dt>folha</dt><dd>02.6</dd>
+          <dt>folha</dt><dd>02.5</dd>
           <dt>tipo</dt><dd>Experiência profissional</dd>
         </dl>
         <h3>ERP de uma indústria</h3>

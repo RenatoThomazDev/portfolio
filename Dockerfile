@@ -8,7 +8,8 @@ RUN npm ci
 FROM node:20-alpine AS build
 WORKDIR /app
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3010
-ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_TELEMETRY_DISABLED=1
+ARG NEXT_PUBLIC_AGENDA_URL=
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_AGENDA_URL=$NEXT_PUBLIC_AGENDA_URL NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # sem "npm prune --omit=dev": o next start lê o next.config.ts e precisa do typescript (senão tenta instalá-lo ao subir)

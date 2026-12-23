@@ -8,6 +8,7 @@ services:
       args:
         # endereço público: troque pelo domínio final antes de publicar (vai para canonical, og:image, sitemap)
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3010}
+        NEXT_PUBLIC_AGENDA_URL: ${NEXT_PUBLIC_AGENDA_URL:-}
     container_name: portfolio
     ports:
       - "3010:3010"

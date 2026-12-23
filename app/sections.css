@@ -604,6 +604,12 @@ main, .site-footer { position: relative; z-index: 1; }
 .folha-carregando::before { content: ""; position: absolute; inset: 0; width: 40%; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px), linear-gradient(currentColor, currentColor) bottom / 100% 1px no-repeat; transform: translateX(-100%); animation: folha-carregando 900ms cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 @keyframes folha-carregando { to { transform: translateX(250%); } }
 @media (prefers-reduced-motion: reduce) { .folha-carregando::before { animation: none; transform: none; width: 100%; } }
+/* Agenda online: a hospedagem gratuita pode estar acordando, então a espera explica e deixa desistir */
+.folha-aviso { position: fixed; inset: 0; z-index: 10001; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; animation: folha-aviso 200ms ease-out both; }
+.folha-aviso p { max-width: 36ch; }
+.folha-aviso button { min-height: 44px; padding: 0 20px; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.folha-aviso button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@keyframes folha-aviso { from { opacity: 0; } }
 /* volta: até a folha estar montada, a tela fica na cor de fundo da demo (o último quadro dela) */
 html.folha-volta::after { content: ""; position: fixed; inset: 0; z-index: 10000; background: var(--folha-capa); }
 .p-frame.levanta .p-media { transform: rotate(-2deg) scale(1.03); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -14px rgba(40, 28, 10, 0.5), 0 4px 10px -4px rgba(40, 28, 10, 0.3); transition: transform 120ms var(--e-saida), box-shadow 120ms var(--e-saida); }

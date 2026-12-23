@@ -29,7 +29,7 @@ export default async function NichoPage({ params }: Props) {
   const n = nicho((await params).slug);
   if (!n) notFound();
   const s = servico("landing-page")!;
-  const d = projeto(n.demo?.slug ?? s.projeto)!;
+  const d = n.demo ?? projeto(s.projeto)!;
   const folha = `N.${NICHOS.indexOf(n) + 1}`;
   const jsonLd = {
     "@type": "Service", name: n.seoTitulo, description: n.descricao, url: `${SITE_URL}/para/${n.slug}`,
@@ -52,8 +52,9 @@ export default async function NichoPage({ params }: Props) {
       lateral={<>
         <section aria-labelledby="exemplo-t">
           <h2 id="exemplo-t" className="mono pg-lado-t">Um exemplo para testar</h2>
-          {/* Nicho com demo própria (salão) usa a prancha dela; os outros, a da clínica. */}
-          <Prancha p={d} sizes="(min-width: 1024px) 30vw, 100vw" />
+          {/* Nicho com demo própria (salão) usa a prancha dela, que abre a demo por não ter página de projeto; os
+              outros, a da clínica. */}
+          <Prancha p={d} demo={!!n.demo} sizes="(min-width: 1024px) 30vw, 100vw" />
           <p>{n.exemplo}</p>
           <div className="pg-ligado">
             <FolhaLink className="link p-link" href={d.href}>Abrir demonstração <Seta /></FolhaLink>

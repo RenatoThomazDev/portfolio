@@ -2,11 +2,13 @@
 // pacote de landing page e usam a demo da clínica como exemplo do fluxo. Só o que a demo e o pacote já mostram:
 // sem cliente, número ou resultado que não exista.
 
+import { PAGINA_SALAO } from "./paginas";
+
 export type Nicho = {
   slug: string; nome: string; seoTitulo: string; descricao: string;
   titulo: string; intro: string; problema: string[]; pagina: string[]; exemplo: string;
-  // Demo própria do nicho (/demos/<demo>); sem ela, a página usa a da clínica.
-  demo?: { slug: string; titulo: string };
+  // Demo própria do nicho; sem ela, a página usa a da clínica.
+  demo?: typeof PAGINA_SALAO;
 };
 
 export const NICHOS: Nicho[] = [
@@ -69,7 +71,7 @@ export const NICHOS: Nicho[] = [
       "Escolha de serviço, dia e horário com a mensagem pronta para o WhatsApp",
     ],
     exemplo: "Studio Lume, um salão fictício: o cliente marca os serviços, escolhe a profissional, o dia e o horário, vê o total e o tempo, e a mensagem para o WhatsApp sai pronta.",
-    demo: { slug: "salao", titulo: "Studio Lume, salão de beleza" },
+    demo: PAGINA_SALAO,
   },
 ];
 

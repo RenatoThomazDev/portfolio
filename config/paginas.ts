@@ -2,6 +2,8 @@
 // projetos daqui também, para o texto ser um só. Tudo sai do que o site já dizia: sem número ou resultado que não
 // exista. O único preço é o do pacote de landing page, definido pelo Renato. São demonstrações, então não há métrica real para citar.
 
+import { AGENDA_URL } from "./contato";
+
 export type Projeto = {
   id: string; slug: string; kind: string; title: string;
   /** nome curto, no rótulo das setas do carrossel ("próximo · Orçamentos") */
@@ -67,22 +69,6 @@ export const PROJETOS: Projeto[] = [
   },
   {
     id: "02.4",
-    slug: "salao",
-    kind: "Landing page",
-    title: "Salão de beleza", curto: "Salão",
-    problema: "A cliente quer marcar corte e unha fora do horário comercial. Se precisa esperar alguém responder para saber preço e horário, ela marca em outro lugar.",
-    feito: "Página com os serviços, a duração e o preço de cada um. A cliente escolhe os serviços, a profissional, o dia e o horário, e a mensagem para o WhatsApp já sai pronta, com o total.",
-    resultado: "A cliente chega ao WhatsApp com tudo escolhido. O salão só precisa confirmar.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    href: "/demos/salao",
-    img: "/projetos/salao.png",
-    seoTitulo: "Landing page para salão de beleza com agendamento pelo WhatsApp",
-    descricao: "Demonstração de landing page para salão de beleza: serviços com preço e duração, escolha de profissional, dia e horário, e a mensagem pronta para o WhatsApp.",
-    mostra: ["Serviços com preço e duração", "Escolha da profissional", "Dia e horário, com os ocupados riscados", "Resumo com o total e a mensagem pronta para o WhatsApp"],
-    servico: "landing-page",
-  },
-  {
-    id: "02.5",
     slug: "agenda",
     kind: "Sistema web",
     title: "Agenda online para salão", curto: "Agenda",
@@ -90,7 +76,7 @@ export const PROJETOS: Projeto[] = [
     feito: "Sistema com banco de dados: a cliente vê só os horários livres e marca sozinha. No painel, o salão confirma, cadastra serviços e equipe e bloqueia folgas. Os lembretes saem por uma fila, com o envio simulado nesta demonstração.",
     resultado: "A cliente marca, remarca ou cancela sozinha, e o sistema não deixa dois atendimentos caírem no mesmo horário.",
     tags: ["Laravel", "SQLite", "Alpine.js", "Docker", "Testes automáticos"],
-    href: "https://agenda.renatothomaz.dev.br",
+    href: AGENDA_URL,
     code: "https://github.com/RenatoThomazDev/agenda-salao",
     img: "/projetos/agenda.png",
     legenda: "agenda do dia no painel do salão",
@@ -102,8 +88,10 @@ export const PROJETOS: Projeto[] = [
   },
 ];
 
-/** Demonstração fora deste site: abre em nova aba, sem a animação da folha. */
-export const externo = (p: Projeto) => p.href.startsWith("http");
+/** Exemplo da página para salões (config/nichos.ts). Fora dos Projetos, onde o salão é a agenda online. */
+export const PAGINA_SALAO = {
+  id: "N.3", slug: "salao", title: "Salão de beleza", href: "/demos/salao", img: "/projetos/salao.png",
+};
 
 export type Servico = {
   slug: string; nome: string; seoTitulo: string; descricao: string;
