@@ -1,6 +1,6 @@
 # Portfólio de Renato Thomaz
 
-Site pessoal de desenvolvedor full stack, com três demonstrações que dá para abrir e testar: agenda de clínica, gerador de orçamentos e automação de contatos (formulário, planilha e WhatsApp). Os dados das demonstrações são fictícios.
+Site pessoal de desenvolvedor full stack, com cinco demonstrações que dá para abrir e testar: páginas de clínica e de salão de beleza, gerador de orçamentos, automação de contatos (formulário, planilha e WhatsApp) e uma [agenda online em Laravel](https://github.com/RenatoThomazDev/agenda-salao), que fica em repositório próprio. Os dados das demonstrações são fictícios.
 
 Feito com Next.js 15, React 19 e Lenis, sem framework de componentes. O visual segue a ideia de uma prancha de desenho técnico: quatro folhas, papel quadriculado, cotas e anotações à mão.
 
@@ -33,6 +33,6 @@ Copie `.env.example` para `.env.local` e preencha:
 ## Estrutura
 
 - `app/`: páginas, componentes e estilos do portfólio; `app/api/contato` envia o formulário.
-- `demos/`: as três demonstrações, páginas HTML independentes servidas em `/demos/<nome>`.
+- `demos/`: quatro das demonstrações, páginas HTML independentes servidas em `/demos/<nome>`.
 - `config/contato.ts`: contatos e endereço público, num lugar só.
 - `scripts/`: geradores das anotações à mão e do esqueleto da página.

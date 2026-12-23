@@ -296,6 +296,8 @@
     if (!a) return;
     preparar(p.dataset.demo); // a captura da tela que vai abrir (por tamanho e tema de agora)
     if (buscadas[a.href]) return; buscadas[a.href] = 1;
+    // demonstração fora do site (agenda): a hospedagem gratuita dorme, então um pedido já a acorda antes do clique
+    if (a.origin !== location.origin) { fetch(a.origin + '/up', { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); return; }
     var s;
     if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
       s = document.createElement('script'); s.type = 'speculationrules'; s.textContent = JSON.stringify({ prefetch: [{ source: 'list', urls: [a.href] }] });

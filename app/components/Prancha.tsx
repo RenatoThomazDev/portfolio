@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Tape from "./Tape";
 import FolhaLink from "./FolhaLink";
-import type { Projeto } from "../../config/paginas";
+import { externo, type Projeto } from "../../config/paginas";
 
 /* A captura da demo na mesma moldura de prancheta da home (.p-frame: cotas, fita, sombra, carimbo da folha e
    legenda), estática: aqui não há a animação de colar ao rolar, a moldura já aparece pronta. É de onde a folha sai
@@ -10,7 +10,7 @@ import type { Projeto } from "../../config/paginas";
    - senão: a imagem é um link comum para a página do projeto (miniatura na página de serviço).
    ALTURA: altura útil de cada captura (de 1200) a partir de 768px, para o recorte terminar numa borda limpa da tela
    em vez de no meio de um bloco; abaixo de 768px vale o recorte do celular (16:10), o mesmo da home. */
-const ALTURA: Record<string, number> = { clinica: 760, orcamentos: 1200, automacao: 1200 };
+const ALTURA: Record<string, number> = { clinica: 760, orcamentos: 1200, automacao: 1200, agenda: 1068 };
 
 export default function Prancha({ p, demo, sizes }: { p: Projeto; demo?: boolean; sizes: string }) {
   const h = ALTURA[p.slug] ?? 1200;
@@ -31,11 +31,11 @@ export default function Prancha({ p, demo, sizes }: { p: Projeto; demo?: boolean
       <span className="p-sombra" aria-hidden="true" />
       {/* a imagem repete um link do texto ao lado: fora da ordem do Tab e do leitor de tela */}
       {demo
-        ? <FolhaLink className="p-media pg-media" href={p.href} tabIndex={-1} aria-hidden="true" style={estilo}>{imagens}</FolhaLink>
+        ? <FolhaLink className="p-media pg-media" href={p.href} {...(externo(p) && { target: "_blank", rel: "noopener" })} tabIndex={-1} aria-hidden="true" style={estilo}>{imagens}</FolhaLink>
         : <a className="p-media pg-media" href={`/projetos/${p.slug}`} tabIndex={-1} aria-hidden="true" style={estilo}>{imagens}</a>}
       <Tape side="a" />
       <Tape side="b" />
-      <figcaption className="mono">fig. {p.id}: {p.title.toLowerCase()}, tela inicial da demonstração.</figcaption>
+      <figcaption className="mono">fig. {p.id}: {p.title.toLowerCase()}, {p.legenda ?? "tela inicial da demonstração"}.</figcaption>
     </figure>
   );
 }

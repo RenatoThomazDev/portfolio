@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Pagina, { Bloco, Seta } from "../../components/Pagina";
 import Prancha from "../../components/Prancha";
 import FolhaLink from "../../components/FolhaLink";
-import { PROJETOS, projeto, servico, chamadaPacote } from "../../../config/paginas";
+import { PROJETOS, projeto, servico, chamadaPacote, externo } from "../../../config/paginas";
 import { SITE_URL } from "../../../config/contato";
 
 export const dynamicParams = false;
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.seoTitulo,
     description: p.descricao,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: p.seoTitulo, description: p.descricao, url, images: [{ url: p.img, width: 1920, height: 1200, alt: `${p.title}, tela inicial da demonstração` }] },
+    openGraph: { type: "article", title: p.seoTitulo, description: p.descricao, url, images: [{ url: p.img, width: 1920, height: 1200, alt: `${p.title}, ${p.legenda ?? "tela inicial da demonstração"}` }] },
   };
 }
 
@@ -49,10 +49,11 @@ export default async function ProjetoPage({ params }: Props) {
           <div><dt className="mono">Tipo</dt><dd>{p.kind}</dd></div>
           <div><dt className="mono">Tecnologias</dt><dd><ul className="p-tags mono">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul></dd></div>
         </dl>
-        <p className="pg-nota">É uma demonstração: os dados são de exemplo.</p>
+        <p className="pg-nota">É uma demonstração: os dados são de exemplo.{p.aviso && ` ${p.aviso}`}</p>
         <div className="pg-acoes">
           {/* .p-link: o link que public/folha.js usa no prefetch da demo */}
-          <FolhaLink className="btn btn-primary p-link" href={p.href}>Abrir demonstração</FolhaLink>
+          <FolhaLink className="btn btn-primary p-link" href={p.href} {...(externo(p) && { target: "_blank", rel: "noopener" })}>Abrir demonstração{externo(p) && <span className="sr-only"> (abre em nova aba)</span>}</FolhaLink>
+          {p.code && <a className="btn btn-secondary" href={p.code} target="_blank" rel="noopener noreferrer">Ver código<span className="sr-only"> (abre em nova aba)</span></a>}
           <a className="btn btn-secondary" href="#contato">Quero algo assim</a>
         </div>
       </>}

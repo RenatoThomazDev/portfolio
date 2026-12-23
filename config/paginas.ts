@@ -8,6 +8,10 @@ export type Projeto = {
   curto: string;
   problema: string; feito: string; resultado: string;
   tags: string[]; href: string; img: string; code?: string;
+  /** o que a captura mostra, quando não é a tela inicial da demonstração */
+  legenda?: string;
+  /** recado curto junto do "Abrir demonstração" */
+  aviso?: string;
   // página própria: título para a busca, descrição curta e a lista do que a demonstração mostra
   seoTitulo: string; descricao: string; mostra: string[]; servico: string;
 };
@@ -77,7 +81,29 @@ export const PROJETOS: Projeto[] = [
     mostra: ["Serviços com preço e duração", "Escolha da profissional", "Dia e horário, com os ocupados riscados", "Resumo com o total e a mensagem pronta para o WhatsApp"],
     servico: "landing-page",
   },
+  {
+    id: "02.5",
+    slug: "agenda",
+    kind: "Sistema web",
+    title: "Agenda online para salão", curto: "Agenda",
+    problema: "Com a agenda no caderno ou só no WhatsApp, alguém precisa responder cada pedido de horário, e duas clientes podem acabar marcadas ao mesmo tempo.",
+    feito: "Sistema com banco de dados: a cliente vê só os horários livres e marca sozinha. No painel, o salão confirma, cadastra serviços e equipe e bloqueia folgas. Os lembretes saem por uma fila, com o envio simulado nesta demonstração.",
+    resultado: "A cliente marca, remarca ou cancela sozinha, e o sistema não deixa dois atendimentos caírem no mesmo horário.",
+    tags: ["Laravel", "SQLite", "Alpine.js", "Docker", "Testes automáticos"],
+    href: "https://agenda.renatothomaz.dev.br",
+    code: "https://github.com/RenatoThomazDev/agenda-salao",
+    img: "/projetos/agenda.png",
+    legenda: "agenda do dia no painel do salão",
+    aviso: "A primeira abertura pode levar cerca de 1 minuto: a hospedagem gratuita desliga quando ninguém está usando.",
+    seoTitulo: "Sistema de agenda online para salão de beleza",
+    descricao: "Demonstração de agenda online para salão de beleza em Laravel: a cliente marca sozinha nos horários livres, e o salão cuida de agenda, equipe, serviços e folgas.",
+    mostra: ["Horários livres calculados na hora, pelo expediente e pelas folgas", "Link para a cliente remarcar ou cancelar, sem senha", "Painel com a agenda do dia por profissional", "Cadastro de serviços, equipe e folgas", "Lembretes por fila, com envio simulado"],
+    servico: "sistema-sob-medida",
+  },
 ];
+
+/** Demonstração fora deste site: abre em nova aba, sem a animação da folha. */
+export const externo = (p: Projeto) => p.href.startsWith("http");
 
 export type Servico = {
   slug: string; nome: string; seoTitulo: string; descricao: string;
